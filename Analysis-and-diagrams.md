@@ -1,5 +1,5 @@
 # Bases de datos:
-**Product:**
+**Product**
 * id (PK): Long
 * name: string(255)
 * cathegory: ENUM
@@ -9,7 +9,7 @@
 * image: string(255)
 * price: BigDecimal
 
-**User:**
+**User**
 * id (PK): Long
 * first_name: string(255)
 * last_name: string(255)
@@ -23,19 +23,32 @@
 * id (PK): Long
 * name: string(255)
 
-**Order_Product:**
+**Order_Product**
 * productId (FK): Long
 * orderId (FK): Long 
 * quantity: int
 
-**Order:**
+**Order**
 * id (PK): Long
 * userId (FK): Long
 * total: BigDecimal
 
-**Invoice:**
+**Invoice**
 * id (PK): Long
 * orderId (FK): Long (UNIQUE)
-* invoiceNumber: string (255)
+* invoiceNumber: string(255)
 * amount: decimal
 * paidAt: datetime
+
+
+***
+
+# Proporcionalidad:
+* User (N) - Type (1):
+Un **usuario** solo puede tener un **tipo**, pero un mismo **tipo** puede repetirse en varios **usuarios**.
+* User (1) - Order (N):
+Un **usuario** puede tener varias **ordenes**, pero una **orden** es única para un **usuario**.
+* Product (N) - Order (M):
+En una sola **orden** pueden ir varios **productos**, y un mismo **producto** puede estar en varias **ordenes**.
+* Invoice (1) - Order (1):
+Una **orden** solo puede tener una **factura**, y lo mismo una **factura** solo puede estar en una **orden**.
