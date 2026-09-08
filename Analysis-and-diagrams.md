@@ -1,14 +1,14 @@
 # Bases de datos:
 **Product:**
 * id (PK): Long
-•	name: string(255)
-•	cathegory: ENUM
-•	available: boolean
-•	stock: int
-•	description: string(255)
-•	image: string(255)
-•	price: BigDecimal
-User:
+* name: string(255)
+* cathegory: ENUM
+* available: boolean
+* stock: int
+* description: string(255)
+* image: string(255)
+* price: BigDecimal
+**User:**
 •	id (PK): Long
 •	first_name: string(255)
 •	last_name: string(255)
