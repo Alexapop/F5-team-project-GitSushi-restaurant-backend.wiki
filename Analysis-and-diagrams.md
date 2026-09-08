@@ -8,8 +8,9 @@
 * description: string(255)
 * image: string(255)
 * price: BigDecimal
+
 **User:**
-•	id (PK): Long
+* id (PK): Long
 •	first_name: string(255)
 •	last_name: string(255)
 •	address: string(255)
