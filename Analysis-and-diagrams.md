@@ -58,47 +58,4 @@ Una **orden** solo puede tener una **factura**, y lo mismo una **factura** solo 
 
 # Diagramas:
 ## Diagrama chen
-erDiagram
-    TYPE {
-        Long id PK
-        string name
-    }
-
-    USER {
-        Long id PK
-        string first_name
-        string last_name
-        string address
-        string postal_code
-        string city
-        string email
-    }
-
-    ORDER {
-        Long id PK
-        BigDecimal total
-    }
-
-    INVOICE {
-        Long id PK
-        string invoiceNumber
-        decimal amount
-        datetime paidAt
-    }
-
-    PRODUCT {
-        Long id PK
-        string name
-        ENUM cathegory
-        boolean available
-        int stock
-        string description
-        string image
-        BigDecimal price
-    }
-
-    %% Relaciones en Notación Chen
-    TYPE ||--|{ USER : "Tiene (1:N)"
-    USER ||--|{ ORDER : "Realiza (1:N)"
-    ORDER ||--|| INVOICE : "Genera (1:1)"
-    ORDER }|--|{ PRODUCT : "Contiene (N:M, attr: quantity)"
+<img width="565" height="402" alt="Captura de pantalla 2026-09-09 012700" src="https://github.com/user-attachments/assets/280f7b94-8a37-453d-bca0-1df26e833f68" />
