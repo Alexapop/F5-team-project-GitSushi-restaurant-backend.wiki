@@ -1,5 +1,5 @@
 # Bases de datos:
-** Product: **
+*** Product: *** 
 * id (PK): Long
 •	name: string(255)
 •	cathegory: ENUM
