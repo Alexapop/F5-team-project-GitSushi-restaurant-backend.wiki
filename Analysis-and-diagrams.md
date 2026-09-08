@@ -61,4 +61,5 @@ Una **orden** solo puede tener una **factura**, y lo mismo una **factura** solo 
 <img width="565" height="402" alt="Captura de pantalla 2026-09-09 012700" src="https://github.com/user-attachments/assets/280f7b94-8a37-453d-bca0-1df26e833f68" />
 
 ## Diagrama patas de gallo
-![patas_gallo]("C:\Users\josel\Pictures\Screenshots\Captura de pantalla(2) 2026-09-09 014944.png")
+<img width="389" height="479" alt="Captura de pantalla(2) 2026-09-09 014944" src="https://github.com/user-attachments/assets/d5cea436-34a4-4640-9f6c-95e28d42afb9" />
+
