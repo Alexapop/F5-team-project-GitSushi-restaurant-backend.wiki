@@ -34,7 +34,7 @@
 * userId (FK): Long
 * subtotal: BigDecimal
 * discount: BigDecimal
-* iva: BigDecimal
+* vat: BigDecimal
 * total: BigDecimal
 * chefNote: String
 
