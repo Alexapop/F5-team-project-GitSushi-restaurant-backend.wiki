@@ -17,6 +17,7 @@
 * postal_code: string(255)
 * city: string(255)
 * email: string(255)
+* password: string(255)
 * typeId (FK): Long
 
 **Type:**
@@ -61,5 +62,4 @@ Una **orden** solo puede tener una **factura**, y lo mismo una **factura** solo 
 <img width="565" height="402" alt="Captura de pantalla 2026-09-09 012700" src="https://github.com/user-attachments/assets/280f7b94-8a37-453d-bca0-1df26e833f68" />
 
 ## Diagrama patas de gallo
-<img width="389" height="479" alt="Captura de pantalla(2) 2026-09-09 014944" src="https://github.com/user-attachments/assets/d5cea436-34a4-4640-9f6c-95e28d42afb9" />
-
+<img width="389" height="479" alt="Captura de pantalla(2) 2026-09-09 014944" src="https://github.com/user-attachments/assets/74dd26b1-0992-435b-8248-2419ff645fc3" />
