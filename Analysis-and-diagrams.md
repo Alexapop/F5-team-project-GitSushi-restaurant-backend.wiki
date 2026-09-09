@@ -32,7 +32,11 @@
 **Order**
 * id (PK): Long
 * userId (FK): Long
+* subtotal: BigDecimal
+* discount: BigDecimal
+* iva: BigDecimal
 * total: BigDecimal
+* chefNote: String
 
 **Invoice**
 * id (PK): Long
