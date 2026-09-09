@@ -33,11 +33,12 @@
 * id (PK): Long
 * userId (FK): Long
 * subtotal: BigDecimal
-* discount: BigDecimal
+* discountRate: Integer (optional)—  percentage without decimals (e.g., 2 = 2%)
+* discountAmount: BigDecimal
 * vatRate: Integer — VAT percentage without decimals (e.g., 21 = 21%)
 * vatAmount: BigDecimal
 * total: BigDecimal
-* chefNote: String
+* chefNote: String (optional)
 
 **Invoice**
 * id (PK): Long
