@@ -34,7 +34,7 @@
 * userId (FK): Long
 * subtotal: BigDecimal
 * discount: BigDecimal
-* vatRate: BigDecimal
+* vatRate: Integer — VAT percentage without decimals (e.g., 21 = 21%)
 * vatAmount: BigDecimal
 * total: BigDecimal
 * chefNote: String
