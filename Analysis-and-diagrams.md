@@ -69,4 +69,4 @@ Una **orden** solo puede tener una **factura**, y lo mismo una **factura** solo 
 
 ## Diagrama patas de gallo
 <img width="392" height="511" alt="Captura de pantalla 2026-09-09 122100" src="https://github.com/user-attachments/assets/1036be5d-2fda-45ef-8712-1f44f958f8a0" />
-rama patas de gallo
+
