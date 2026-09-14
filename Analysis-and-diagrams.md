@@ -47,6 +47,9 @@
 * amount: decimal
 * paidAt: datetime
 
+**Table**
+* id (PK): Long
+* deviceIdentifier: string
 
 ***
 
