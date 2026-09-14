@@ -40,16 +40,16 @@
 * total: BigDecimal
 * chefNote: String (optional)
 
+**Table**
+* id (PK): Long
+* deviceIdentifier: string
+
 **Invoice**
 * id (PK): Long
 * orderId (FK): Long (UNIQUE)
 * invoiceNumber: string(255)
 * amount: decimal
 * paidAt: datetime
-
-**Table**
-* id (PK): Long
-* deviceIdentifier: string
 
 ***
 
