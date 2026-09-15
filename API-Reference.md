@@ -1,15 +1,11 @@
 # Endpoints
 
 - **PRODUCTS** `/api/v1/products`
-    - **GET** `/products` - get all products list  → `List<ProductDTOResponse>`
+    - **GET** `/products` - get all products list  → `Page<ProductDTOResponse>`
     - **GET** `/products/{id}` - get specific product by `id` → `ProductDTOResponse`
-    - **GET** `/products/sushi` - get all products with `cathegody == "sushi"` → `List<ProductDTOResponse>`
-    - **GET** `/products/drinks` - get all products with `cathegody == "sushi"` → `List<ProductDTOResponse>`
-    - **GET** `/products/desserts` - get all products with `cathegody == "sushi"` → `List<ProductDTOResponse>`
-    - **GET** `/products/search?name={param}`  - search products by name (name contains request string) →  `List<ProductDTOResponse>`
+    - **GET** `/products?category={CATEGORY}` - get all products of a category → `Page<ProductDTOResponse>`
     - **POST** `/products` + `ProductDTORequest` - create new product  → `ProductDTOResponse`
-    - **PATCH** `/products/{id}`  + `ProductDTORequest`  - update status of product (for admin only) → `ProductDTOResponse`
-    - **DELETE** `/products/{id}`  - delete products (admin only) → empty response
+    - **PATCH** `/products/{id}` + `ProductDTOPatchRequest`  - update product or its status (for admin only) → `ProductDTOResponse`
 - **ORDERS** `/api/v1/orders`
     - **GET** `/orders` - get all orders list → `List<OrderDTOResponse>`
     - **GET** `/orders/{id}` - get specific order by `id`  (user who created this order, admin, cook, deliveryman only) → `OrderDTOResponse`
@@ -30,10 +26,10 @@
     - **POST** `/users` + `UserDTORequest` -  create new user  → `UserDTOResponse`
     - **PATCH** `/users/{id}`  + `UserDTORequest` - update specific user data (admin and user with that id only) → `UserDTOResponse`
     - **DELETE** `/users/{id}`  - delete user → empty response
-- **BILLS** `/api/v1/bills`
-    - **GET** `/bills` - get all bills list → `List<BillDTOResponse>`
-    - **GET `/bills/pdf`  - get PDF summary → PDF file**
-    - **GET `/bills/summary` - get summary JSON data → `SummaryDTOResponse`**
+- **INVOICES** `/api/v1/invoices`
+    - **GET** `/invoices` - get all bills list → `List<InvoiceDTOResponse>`
+    - **GET `/invoices/pdf`  - get PDF summary → PDF file**
+    - **GET `/invoices/summary` - get summary JSON data → `SummaryDTOResponse`**
 - `/api/v1/auth`
     - ???
 
