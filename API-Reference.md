@@ -1,37 +1,58 @@
-# Endpoints
+## API Endpoints
 
-- **PRODUCTS** `/api/v1/products`
-    - **GET** `/products` - get all products list  → `Page<ProductDTOResponse>`
-    - **GET** `/products/{id}` - get specific product by `id` → `ProductDTOResponse`
-    - **GET** `/products?category={CATEGORY}` - get all products of a category → `Page<ProductDTOResponse>`
-    - **POST** `/products` + `ProductDTORequest` - create new product  → `ProductDTOResponse`
-    - **PATCH** `/products/{id}` + `ProductDTOPatchRequest`  - update product or its status (for admin only) → `ProductDTOResponse`
-- **ORDERS** `/api/v1/orders`
-    - **GET** `/orders` - get all orders list → `List<OrderDTOResponse>`
-    - **GET** `/orders/{id}` - get specific order by `id`  (user who created this order, admin, cook, deliveryman only) → `OrderDTOResponse`
-    - **GET** `/orders/pay/{id}`  - get payment → PDF file of ticket
-    - **GET** `/orders/open` - get all orders with `orderStatus != OrderStatus.DELIVERED`  (admin, cook, deliveryman only) → `List<OrderDTOResponse>`
-    - **GET** `/orders/unpaid` - get all orders with `paid == false`  (admin, cook, deliveryman only) → `List<OrderDTOResponse>`
-    - **POST** `/orders`  + `OrderDTORequest`- create new order  → `OrderDTOResponse`
-    - **PATCH** `/orders/{id}` + `{"orderStatus": "INPROGRESS"}` - update spedific status of product (for cook, deliveryman, admin only) → `OrderDTOResponse`
-    - **DELETE** `/orders/{id}`  - delete order (admin only) → empty response
-- **USERS** `/api/v1/users`
-    - **GET** `/users` - get all users list (admin only) → `List<UserDTOResponse>`
-    - **GET** `/users/{id}` - get specific user by `id`  (admin only) → `UserDTOResponse`
-    - **GET** `/users/customers` - get all users with `userType == UserType.CUSTOMER`  (admin only) → `List<UserDTOResponse>`
-    - **GET** `/users/delivery` - get all users with `userType == UserType.DELIVERY`  (admin only) → `List<UserDTOResponse>`
-    - **GET** `/users/cooks` - get all users with `userType == UserType.COOK`  (admin only) → `List<UserDTOResponse>`
-    - **GET** `/users/admins` - get all users with `userType == UserType.ADMIN`  (admin only) → `List<UserDTOResponse>`
-    - **GET** `/users/search?name={param}`  - search products by name (name contains request string) (admin only) →  `List<UserDTOResponse>`
-    - **POST** `/users` + `UserDTORequest` -  create new user  → `UserDTOResponse`
-    - **PATCH** `/users/{id}`  + `UserDTORequest` - update specific user data (admin and user with that id only) → `UserDTOResponse`
-    - **DELETE** `/users/{id}`  - delete user → empty response
-- **INVOICES** `/api/v1/invoices`
-    - **GET** `/invoices` - get all bills list → `List<InvoiceDTOResponse>`
-    - **GET `/invoices/pdf`  - get PDF summary → PDF file**
-    - **GET `/invoices/summary` - get summary JSON data → `SummaryDTOResponse`**
-- `/api/v1/auth`
-    - ???
+### PRODUCTS `/api/v1/products`
+
+| Method | Endpoint | Description | Role | Response |
+|---|---|---|---|---|
+| GET | `/products` | Get all products list first page | Public | `Page<ProductDTOResponse>` |
+| GET | `/products?page={number}` | Get all products list next pages | Public | `Page<ProductDTOResponse>` |
+| GET | `/products/{id}` | Get specific product by `id` | Public | `ProductDTOResponse` |
+| GET | `/products?category={CATEGORY}` | Get all products of a category | Public | `Page<ProductDTOResponse>` |
+| GET | `/products/administration` | Get all products including not available | ADMIN | `Page<ProductDTOResponse>` |
+| POST | `/products` + `ProductDTORequest` | Create new product | ADMIN | `ProductDTOResponse` |
+| PATCH | `/products/{id}` + `ProductDTOPatchRequest` | Update product or its status | ADMIN | `ProductDTOResponse` |
+
+### ORDERS `/api/v1/orders`
+
+| Method | Endpoint | Description | Role | Response |
+|---|---|---|---|---|
+| GET | `/orders` | Get all orders list | ADMIN | `List<OrderDTOResponse>` |
+| GET | `/orders/{id}` | Get specific order by `id` | CUSTOMER (owner), ADMIN, COOK, DELIVERY | `OrderDTOResponse` |
+| GET | `/orders/pay/{id}` | Get payment | CUSTOMER (owner), ADMIN | PDF file of ticket |
+| GET | `/orders/open` | Get all orders with `orderStatus != OrderStatus.DELIVERED` | ADMIN, COOK, DELIVERY | `List<OrderDTOResponse>` |
+| GET | `/orders/unpaid` | Get all orders with `paid == false` | ADMIN, COOK, DELIVERY | `List<OrderDTOResponse>` |
+| POST | `/orders` + `OrderDTORequest` | Create new order | CUSTOMER | `OrderDTOResponse` |
+| PATCH | `/orders/{id}` + `{"orderStatus": "INPROGRESS"}` | Update specific status of order | COOK, DELIVERY, ADMIN | `OrderDTOResponse` |
+| DELETE | `/orders/{id}` | Delete order | ADMIN | Empty response |
+
+### USERS `/api/v1/users`
+
+| Method | Endpoint | Description | Role | Response |
+|---|---|---|---|---|
+| GET | `/users` | Get all users list | ADMIN | `List<UserDTOResponse>` |
+| GET | `/users/{id}` | Get specific user by `id` | ADMIN | `UserDTOResponse` |
+| GET | `/users/customers` | Get all users with `userType == UserType.CUSTOMER` | ADMIN | `List<UserDTOResponse>` |
+| GET | `/users/delivery` | Get all users with `userType == UserType.DELIVERY` | ADMIN | `List<UserDTOResponse>` |
+| GET | `/users/cooks` | Get all users with `userType == UserType.COOK` | ADMIN | `List<UserDTOResponse>` |
+| GET | `/users/admins` | Get all users with `userType == UserType.ADMIN` | ADMIN | `List<UserDTOResponse>` |
+| GET | `/users/search?name={param}` | Search users by name (contains request string) | ADMIN | `List<UserDTOResponse>` |
+| POST | `/users` + `UserDTORequest` | Create new user (registration) | Public | `UserDTOResponse` |
+| PATCH | `/users/{id}` + `UserDTORequest` | Update specific user data | ADMIN, self | `UserDTOResponse` |
+| DELETE | `/users/{id}` | Delete user | ADMIN, self | Empty response |
+
+### INVOICES `/api/v1/invoices`
+
+| Method | Endpoint | Description | Role | Response |
+|---|---|---|---|---|
+| GET | `/invoices` | Get all bills list | ADMIN | `List<InvoiceDTOResponse>` |
+| GET | `/invoices/pdf` | Get PDF summary | ADMIN | PDF file |
+| GET | `/invoices/summary` | Get summary JSON data | ADMIN | `SummaryDTOResponse` |
+
+### AUTH `/api/v1/auth`
+
+| Method | Endpoint | Description | Role | Response |
+|---|---|---|---|---|
+| — | — | *TBD* | Public | — |
 
 - GET /api/v1/summary response example:
     
