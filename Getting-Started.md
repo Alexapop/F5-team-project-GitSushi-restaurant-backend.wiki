@@ -70,6 +70,49 @@ To skip tests during the build:
 mvn clean install -DskipTests
 ```
 
+## Dependencies list:
+
+**Framework:** Spring Boot `4.1.1` (Spring Framework `7.0.9`)
+
+### Core
+
+| Dependency | Purpose |
+|---|---|
+| `spring-boot-starter-webmvc` | REST controllers, embedded Tomcat, Jackson |
+| `spring-boot-starter-data-jpa` | JPA / Hibernate persistence layer |
+| `spring-boot-starter-security` | Authentication & authorization |
+| `spring-boot-starter-validation` | Bean validation (`jakarta.validation`) |
+| `spring-boot-h2console` | Enables the H2 web console |
+
+### Development Tools
+
+| Dependency | Purpose |
+|---|---|
+| `spring-boot-devtools` | Hot reload / auto-restart during development |
+| `spring-boot-docker-compose` | Auto-manages Docker Compose services on startup |
+
+### Databases
+
+| Dependency | Purpose |
+|---|---|
+| `h2` | In-memory database (dev/testing) |
+| `mysql-connector-j` | MySQL JDBC driver (production) |
+
+### Utilities
+
+| Dependency | Purpose |
+|---|---|
+| `lombok` | Reduces boilerplate (getters/setters, builders, etc.) |
+
+### Testing
+
+| Dependency | Purpose |
+|---|---|
+| `spring-boot-starter-data-jpa-test` | JPA/repository test support |
+| `spring-boot-starter-security-test` | Security-focused test utilities |
+| `spring-boot-starter-validation-test` | Validation test support |
+| `spring-boot-starter-webmvc-test` | MockMvc, WebTestClient, REST test support |
+
 ## 5. Run the server
 
 ```bash
