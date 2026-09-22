@@ -1,5 +1,3 @@
-# Architecture
-
 ## System Context
 **GitSushi** uses a **decoupled architecture**. This repository contains the backend REST API only, which is consumed by the frontend over HTTP/JSON.
 
