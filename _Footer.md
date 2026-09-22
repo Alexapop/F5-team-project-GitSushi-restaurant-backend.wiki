@@ -1,1 +1,1 @@
-# Subsection: User stories
+# User stories
