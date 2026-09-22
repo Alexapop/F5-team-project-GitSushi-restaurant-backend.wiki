@@ -20,10 +20,14 @@ We broke our development down into **2 Sprints**. To keep the Front-End and Back
 * **Sprint Review & Retrospective:** Evaluated the working software at the end of the sprint and adjusted our processes to work faster and cleaner in the next cycle.
 
 ---
-
-## 📊 Jira Board & Sprint Execution
+* **Jira Board
 *Note: Because our official Jira project is private, the screenshots below serve as visual documentation of our project tracking, active sprints, and task breakdown.*
 
-### 1. Active Sprint Board
+<img width="1840" height="858" alt="image" src="https://github.com/user-attachments/assets/c8f4c19e-c75e-4a4a-85da-02604a2c9492" />
+
+<img width="1855" height="801" alt="image" src="https://github.com/user-attachments/assets/0a288c39-1ead-4608-a0df-558739b65efc" />
+
+### 1. Jira Timeline
 *Below is a snapshot of our Jira board during execution, showcasing our workflow columns (To Do, In Progress, Code Review, Done) and how tasks were assigned.*
+<img width="1062" height="596" alt="image" src="https://github.com/user-attachments/assets/a6846130-c2e1-4909-8120-dc405bd36d3e" />
 
