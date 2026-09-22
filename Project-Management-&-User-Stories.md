@@ -23,11 +23,13 @@ We broke our development down into **2 Sprints**. To keep the Front-End and Back
 * **Jira Board
 *Note: Because our official Jira project is private, the screenshots below serve as visual documentation of our project tracking, active sprints, and task breakdown.*
 
-<img width="1840" height="858" alt="image" src="https://github.com/user-attachments/assets/c8f4c19e-c75e-4a4a-85da-02604a2c9492" />
+<img width="1503" height="742" alt="image" src="https://github.com/user-attachments/assets/d02aea02-cb66-400a-bad3-cc4b852bbcf5" />
 
-<img width="1855" height="801" alt="image" src="https://github.com/user-attachments/assets/0a288c39-1ead-4608-a0df-558739b65efc" />
+<img width="1490" height="703" alt="image" src="https://github.com/user-attachments/assets/dc0f809a-277a-4b8e-8561-470db6bfc457" />
+
 
 ### 1. Jira Timeline
-*Below is a snapshot of our Jira board during execution, showcasing our workflow columns (To Do, In Progress, Code Review, Done) and how tasks were assigned.*
-<img width="1062" height="596" alt="image" src="https://github.com/user-attachments/assets/a6846130-c2e1-4909-8120-dc405bd36d3e" />
+
+<img width="1388" height="747" alt="image" src="https://github.com/user-attachments/assets/bd730056-0d8a-482f-88e4-bfa17a89f9fb" />
+
 
