@@ -1,0 +1,62 @@
+## System Context
+
+GitSushi uses a **decoupled architecture**: this repository is the backend REST API only. The frontend (separate repo) consumes it over HTTP/JSON.
+
+- https://github.com/FactoriaF5-Asturias/project-p5-digital-academy-team1-restaurant-frontend[Frontend]
+- Backend (this repo): Spring Boot REST API, `api/v1` prefix
+- Database: MySQL (production, via Docker) / H2 (local development)
+ 
+## Tech Stack
+- Language: Java 21                         
+- Framework: Spring Boot 4.1.1 (Web MVC, Data JPA, Validation, Security)
+- Database: MySQL (prod), H2 (dev, in-memory)
+- Build tool: Maven             |
+- Boilerplate: Lombok                                    |
+- Containerization: Docker Compose (MySQL service)            |
+
+## Layered Architecture
+
+The app follows a classic **Controller → Service → Repository** layering, with DTOs and mappers isolating the persistence model from the API contract.
+
+```
+    Client[Frontend / API client] -->|HTTP JSON| Controller
+    Controller -->|DTO in/out| Service
+    Service -->|Entity| Repository
+    Repository -->|JPA/Hibernate| DB[(MySQL / H2)]
+    Service -.uses.-> Mapper[DTO ↔ Entity Mappers]
+    Controller -.validated by.-> DTOValidation[Bean Validation]
+    Controller -.errors handled by.-> GEH[GlobalExceptionHandler]
+```
+
+- Controllers expose REST endpoints under ${api-endpoint} (api/v1), accept/return DTOs, and delegate to services. They contain no business logic.
+
+- Services hold business logic and implement generic contracts (IGenericGetService<T>, IGenericEditService<T>) defined in dev.team1.contracts, so common CRUD shapes are reused across domains.
+
+- Repositories are Spring Data JPA interfaces over the entities.
+
+- Mappers convert between entities and DTOs, keeping persistence details out of the API layer.
+
+- DTOs separate request/response contracts per operation (e.g. ProductDTORequest, ProductDTOPatchRequest, ProductDTOResponse) so partial updates and creation have distinct validation rules.
+
+## Package Layout
+Packages are organized by domain/feature, not by technical layer:
+
+````
+dev.team1
+├── App.java                 # Spring Boot entry point
+├── auth/                    # authentication (in progress)
+├── config/                  # Security config, pagination JSON config
+├── contracts/                # generic service interfaces (IGenericGetService, IGenericEditService, IProductService)
+├── enums/                    # OrderStatus, OrderChannel, PaymentMethod, ProductCategory
+├── globals/                  # GlobalExceptionHandler (@RestControllerAdvice)
+├── io/                       # PDFExporter (in progress)
+├── mappers/                  # entity <-> DTO mappers
+├── invoices/                 # invoicing (in progress)
+├── orders/                   # order entity, controller, service, repository
+├── orders_products/          # order line items (join entity with quantity)
+├── products/                  # product catalog, incl. domain exceptions
+├── roles/                    # user roles
+├── tables/                   # restaurant tables (for on-site/tablet orders)
+└── users/                    # user accounts
+```
+
