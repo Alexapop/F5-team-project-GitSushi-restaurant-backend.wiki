@@ -1,62 +1,75 @@
+# Architecture
+
 ## System Context
+**GitSushi** uses a **decoupled architecture**. This repository contains the backend REST API only, which is consumed by the frontend over HTTP/JSON.
 
-GitSushi uses a **decoupled architecture**: this repository is the backend REST API only. The frontend (separate repo) consumes it over HTTP/JSON.
+* https://github.com/FactoriaF5-Asturias/project-p5-digital-academy-team1-restaurant-frontend[**Frontend Repository**]
+* **Backend (This Repo):** Spring Boot REST API serving endpoints under the `api/v1` prefix.
+* **Database Layer:** MySQL (Production environment running via Docker) / H2 (Local development in-memory database).
 
-- https://github.com/FactoriaF5-Asturias/project-p5-digital-academy-team1-restaurant-frontend[Frontend]
-- Backend (this repo): Spring Boot REST API, `api/v1` prefix
-- Database: MySQL (production, via Docker) / H2 (local development)
- 
+---
+
 ## Tech Stack
-- Language: Java 21                         
-- Framework: Spring Boot 4.1.1 (Web MVC, Data JPA, Validation, Security)
-- Database: MySQL (prod), H2 (dev, in-memory)
-- Build tool: Maven             |
-- Boilerplate: Lombok                                    |
-- Containerization: Docker Compose (MySQL service)            |
+
+**Language**: Java 21 | Core programming language leveraging modern LTS features. 
+
+**Framework**: Spring Boot 3.x / 4.x | Web MVC, Data JPA, Validation, and Security. 
+
+**Database**: MySQL / H2 | MySQL (Prod) and H2 (Dev / In-memory testing). 
+
+**Build Tool**: Maven | Dependency management and build automation. 
+
+**Boilerplate**: Lombok | Used to eliminate boilerplate code (Getters, Setters, Constructors). 
+
+**Containerization** | Docker Compose | Orchestrates the local MySQL database service. |
+
+---
 
 ## Layered Architecture
+The application follows a classic **Controller → Service → Repository** architectural pattern. Data Transfer Objects (DTOs) and mappers are explicitly used to isolate the data persistence model from the external API contract.
 
-The app follows a classic **Controller → Service → Repository** layering, with DTOs and mappers isolating the persistence model from the API contract.
-
-```
-    Client[Frontend / API client] -->|HTTP JSON| Controller
-    Controller -->|DTO in/out| Service
+```mermaid
+graph TD
+    Client[Frontend / API Client] -->|HTTP JSON| Controller
+    Controller -->|DTO In / Out| Service
     Service -->|Entity| Repository
-    Repository -->|JPA/Hibernate| DB[(MySQL / H2)]
-    Service -.uses.-> Mapper[DTO ↔ Entity Mappers]
-    Controller -.validated by.-> DTOValidation[Bean Validation]
-    Controller -.errors handled by.-> GEH[GlobalExceptionHandler]
+    Repository -->|JPA / Hibernate| DB[(MySQL / H2 DB)]
+    
+    Service -.->|uses| Mapper[DTO ↔ Entity Mappers]
+    Controller -.->|validated by| DTOValidation[Bean Validation]
+    Controller -.->|errors handled by| GEH[Global Exception Handler]
+
+    style Client fill:#f9f,stroke:#333,stroke-width:2px
+    style DB fill:#bbf,stroke:#333,stroke-width:2px
 ```
 
-- Controllers expose REST endpoints under ${api-endpoint} (api/v1), accept/return DTOs, and delegate to services. They contain no business logic.
+### Architectural Components:
+* **Controllers:** Expose REST endpoints under `api/v1`. They accept and return DTOs, delegate operations to services, and contain **zero business logic**.
+* **Services:** House the core business logic. They implement generic contracts (`IGenericGetService<T>`, `IGenericEditService<T>`) defined in `dev.team1.contracts` to promote code reusability for standard CRUD shapes across different domains.
+* **Repositories:** Spring Data JPA interfaces that manage database operations over the entities.
+* **Mappers:** Handle conversions between domain entities and DTOs, successfully keeping database persistence details out of the API representation layer.
+* **DTOs (Data Transfer Objects):** Separate request and response contracts per operation (e.g., `ProductDTORequest`, `ProductDTOPatchRequest`, `ProductDTOResponse`). This allows partial updates and data creation to enforce distinct validation rules.
 
-- Services hold business logic and implement generic contracts (IGenericGetService<T>, IGenericEditService<T>) defined in dev.team1.contracts, so common CRUD shapes are reused across domains.
+---
 
-- Repositories are Spring Data JPA interfaces over the entities.
+##  Package Layout
+Packages are organized cleanly by **domain/feature** rather than by technical layer to improve modularity and maintainability:
 
-- Mappers convert between entities and DTOs, keeping persistence details out of the API layer.
-
-- DTOs separate request/response contracts per operation (e.g. ProductDTORequest, ProductDTOPatchRequest, ProductDTOResponse) so partial updates and creation have distinct validation rules.
-
-## Package Layout
-Packages are organized by domain/feature, not by technical layer:
-
-````
+```text
 dev.team1
-├── App.java                 # Spring Boot entry point
-├── auth/                    # authentication (in progress)
-├── config/                  # Security config, pagination JSON config
-├── contracts/                # generic service interfaces (IGenericGetService, IGenericEditService, IProductService)
-├── enums/                    # OrderStatus, OrderChannel, PaymentMethod, ProductCategory
-├── globals/                  # GlobalExceptionHandler (@RestControllerAdvice)
-├── io/                       # PDFExporter (in progress)
-├── mappers/                  # entity <-> DTO mappers
-├── invoices/                 # invoicing (in progress)
-├── orders/                   # order entity, controller, service, repository
-├── orders_products/          # order line items (join entity with quantity)
-├── products/                  # product catalog, incl. domain exceptions
-├── roles/                    # user roles
-├── tables/                   # restaurant tables (for on-site/tablet orders)
-└── users/                    # user accounts
+├── App.java                 # Spring Boot application entry point
+├── auth/                    # Authentication and security handling (In Progress)
+├── config/                  # Security configurations & Pagination JSON configurations
+├── contracts/               # Generic service interfaces (IGenericGetService, IGenericEditService, IProductService)
+├── enums/                   # OrderStatus, OrderChannel, PaymentMethod, ProductCategory
+├── globals/                 # GlobalExceptionHandler (@RestControllerAdvice)
+├── io/                      # PDF Document Exporter utilities (In Progress)
+├── mappers/                 # Component mappers for Entity <-> DTO translation
+├── invoices/                # Invoicing domain logic (In Progress)
+├── orders/                  # Order feature domain (Entity, Controller, Service, Repository)
+├── orders_products/         # Order line items (Join entity tracking quantity per product)
+├── products/                # Product catalog feature domain (includes domain exceptions)
+├── roles/                   # User access roles management
+├── tables/                  # Restaurant physical table management (for on-site/tablet orders)
+└── users/                   # User accounts management domain
 ```
-
