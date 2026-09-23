@@ -60,4 +60,4 @@ To demonstrate how our Scrum process translated into practice, this section prov
   * **GS-654:** Expand test coverage with edge cases and error handling (invalid data, resources not found).
 
 * **How We Solved It:**  
-  We implemented ...................
+  We implemented ...................Ioana in progress
