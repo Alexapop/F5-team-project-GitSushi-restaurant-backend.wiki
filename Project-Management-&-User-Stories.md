@@ -60,4 +60,4 @@ To demonstrate how our Scrum process translated into practice, this section prov
   * **GS-654:** Expand test coverage with edge cases and error handling (invalid data, resources not found).
 
 * **How We Solved It:**  
-  We implemented ...................Ioana in progress
+We used the OrderChannel and PaymentMethod enums to define valid payment options and reject invalid combinations with 400 Bad Request. In OrderService, a map assigns PENDING_CASH or PENDING_CARD_TERMINAL from the new PaymentStatus enum to on-site orders. This status is saved with the order and included in both order and kitchen response DTOs, while the order remains PLACED for preparation. When payment is confirmed, the pending payment status is cleared. Service and controller tests verify validation, status assignment, and response data.
