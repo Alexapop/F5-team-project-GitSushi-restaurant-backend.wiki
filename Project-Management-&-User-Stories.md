@@ -44,18 +44,18 @@ To demonstrate how our Scrum process translated into practice, this section prov
 
 * **The User Story:**  
   *"**As a** customer ordering from an on-site dining tablet,  
-  **I want to** pay at the register or by card at the table,  
+  **I want to** pay by cash or by card,  
   **So that** I can complete my order without needing to register an account."*
 
 * ** Acceptance Criteria:**
-  * **Given** that the selected channel is "On-site", **when** I reach the payment step, **then** only the options "Pay at Register" and "Card at Table" are displayed.
-  * **Given** that I choose "Pay at Register", **when** I confirm the order, **then** the order is sent to the kitchen marked as "pending payment at register".
-  * **Given** that I choose "Card at Table", **when** I confirm the order, **then** the order is sent to the kitchen marked as "payment pending via POS terminal at table".
+  * **Given** that the selected channel is "On-site", **when** I reach the payment step, **then** only the options "Pay by cash" and "Pay by card" are displayed.
+  * **Given** that I choose "Pay by cash", **when** I confirm the order, **then** the order is sent to the kitchen marked as "pending payment by cash".
+  * **Given** that I choose "Pay by card", **when** I confirm the order, **then** the order is sent to the kitchen marked as "pending payment by card".
   * **Given** that I am in "On-site" mode, **when** I review the payment options, **then** "online card" or "cash on delivery" must not be displayed, as they do not apply to this channel.
 
 * **Jira Backend Sub-Tasks:**
   * **GS-651:** Implement validation on the order creation endpoint to reject invalid channel/payment method combinations.
-  * **GS-652:** Dynamically mark the order status as "pending payment at register" or "payment pending at table" based on the chosen method.
+  * **GS-652:** Dynamically mark the order status as "pending payment by cash" or "pending payment by card" based on the chosen method.
   * **GS-653:** Write validation tests covering all valid and invalid channel-payment combinations.
   * **GS-654:** Expand test coverage with edge cases and error handling (invalid data, resources not found).
 
