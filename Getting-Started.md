@@ -4,7 +4,7 @@ A step-by-step guide to cloning, installing, and running the REST API server loc
 
 ## Requirements
 
-Make sure you have the following installed:
+You have the following installed:
 
 - **Java 25 (LTS)** — `java -version`
 - **Maven** — `mvn -version` (or use `./mvnw` if the project includes a Maven Wrapper)
