@@ -56,18 +56,24 @@ Packages are organized cleanly by **domain/feature** rather than by technical la
 ```text
 dev.team1
 ├── App.java                 # Spring Boot application entry point
-├── auth/                    # Authentication and security handling (In Progress)
-├── config/                  # Security configurations & Pagination JSON configurations
-├── contracts/               # Generic service interfaces (IGenericGetService, IGenericEditService, IProductService)
-├── enums/                   # OrderStatus, OrderChannel, PaymentMethod, ProductCategory
-├── globals/                 # GlobalExceptionHandler (@RestControllerAdvice)
-├── io/                      # PDF Document Exporter utilities (In Progress)
-├── mappers/                 # Component mappers for Entity <-> DTO translation
-├── invoices/                # Invoicing domain logic (In Progress)
-├── orders/                  # Order feature domain (Entity, Controller, Service, Repository)
-├── orders_products/         # Order line items (Join entity tracking quantity per product)
-├── products/                # Product catalog feature domain (includes domain exceptions)
-├── roles/                   # User access roles management
-├── tables/                  # Restaurant physical table management (for on-site/tablet orders)
-└── users/                   # User accounts management domain
+├── auth/                    # Login, authentication services and user details
+├── config/                  # Shared configuration, including pagination JSON serialization
+├── contracts/               # Service interfaces shared across domains
+├── delivery/                # Delivery endpoints, delivery DTOs and delivery metrics
+├── enums/                   # Shared order, payment and product enum types
+├── globals/                 # Global REST exception handling
+├── invoices/                # Invoice entity, repository, service, API, DTOs and exceptions
+├── io/                      # PDF export utilities
+├── kitchen/                 # Kitchen endpoints, order status updates and metrics
+├── mappers/                 # Entity-to-DTO and DTO-to-entity mapping
+├── offers/                  # Offers and user-specific coupon handling
+├── orders/                  # Order domain, order API and shared order workflows
+├── orders_products/         # Order-product join entity and composite identifier
+├── payments/                # Payment and checkout endpoints, services and DTOs
+├── products/                # Product catalog domain, API, DTOs and exceptions
+├── roles/                   # User role entity and repository
+├── security/                # Spring Security configuration, JWT and CSRF filters
+├── tables/                  # Restaurant table domain, API, service and repository
+├── tickets/                 # Order ticket endpoint and response DTO
+└── users/                   # User accounts and profiles, API, service, repository and DTOs
 ```
