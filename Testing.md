@@ -38,5 +38,5 @@ The current suite includes:
 | Invoices | `InvoiceControllerTest`, `InvoiceServiceTest`, `InvoiceEntityTest` |
 
 
-## Test and coverage screeshots
+## Test and coverage screenshots
 
