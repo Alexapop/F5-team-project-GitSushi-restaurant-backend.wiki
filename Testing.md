@@ -1,5 +1,3 @@
-# Testing
-
 ## Requirements
 
 - Java 21 
