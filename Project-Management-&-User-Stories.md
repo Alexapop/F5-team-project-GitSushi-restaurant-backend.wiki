@@ -38,7 +38,7 @@ We broke our development down into **2 Sprints**. To keep the Front-End and Back
 
 # User Stories
 
-To demonstrate how our Scrum process translated into practice, this section provides concrete examples of User Stories managed within Jira from a **backend perspective**. Each example showcases how real user requirements were broken down into technical tasks and provides a summary of how our team implemented the solution.
+To demonstrate how our Scrum process translated into practice, this section provides a concrete example of an User Story managed within Jira from a **backend perspective**. It showcases how real user requirements were broken down into technical tasks and provides a summary of how our team implemented the solution.
 
 ### Example 1: Backend - On-site Order Payment
 
