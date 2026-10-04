@@ -3,13 +3,12 @@
 - Java 21
 - The repository's Maven Wrapper (`mvnw` / `mvnw.cmd`)
 
+### Run tests:
+./mvnw test
+
 No extra environment variables are needed to run the tests. The mail settings in
 `application.properties` have default values, so the application context starts without a `.env` file.
 
-
-Then open `target/site/jacoco/index.html` in a browser.
-
-**Current coverage:** 81.2% of lines, 66.3% of branches (minimum required: 70%).
 
 ## Test types
 
@@ -52,20 +51,15 @@ Then open `target/site/jacoco/index.html` in a browser.
 | Reports | `ReportControllerTest`, `SalesReportServiceTest`, `SalesReportPdfGeneratorTest`, `ReportPeriodTest` |
 | Sales KPIs | `SalesKpiServiceTest`, `SalesKpiIntegrationTest` |
 
-## Areas with low coverage
 
-| Package | Line coverage |
-|---|---|
-| `io` (`PDFExporter`) | 0% |
-| `payments` | 7.9% |
-| `mail` | 19.0% |
-| `offers` | 19.0% |
-| `globals` (`GlobalExceptionHandler`) | 57.1% |
+<img width="1372" height="417" alt="image" src="https://github.com/user-attachments/assets/e8a97c4d-b891-48e3-b7d9-b6d0632630d5" />
 
-## Conventions
 
-- Test classes live in the same package as the class they test and end in `Test`
-  (integration tests end in `IntegrationTest`).
-- Integration tests are `@Transactional`, so nothing they create stays in the database.
-- Authenticated requests in integration tests send a JWT in the `access_token` cookie
-  (`jwtService.generateAuthToken(email, role)`). `POST`/`PATCH`/`PUT` requests also need `.with(csrf())`.
+<img width="947" height="816" alt="image" src="https://github.com/user-attachments/assets/4c242e08-294d-409c-886a-0e5152284e01" />
+
+
+### Coverage report
+Current coverage: 81.2% of lines, 66.3% of branches (minimum required: 70%).
+
+<img width="1107" height="886" alt="image" src="https://github.com/user-attachments/assets/94ab898e-5214-4c1a-a7bf-b866c4e2779f" />
+
