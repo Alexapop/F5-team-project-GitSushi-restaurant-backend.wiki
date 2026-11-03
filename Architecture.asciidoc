@@ -1,7 +1,7 @@
 ## System Context
 **GitSushi** uses a **decoupled architecture**. This repository contains the backend REST API only, which is consumed by the frontend over HTTP/JSON.
 
-* https://github.com/FactoriaF5-Asturias/project-p5-digital-academy-team1-restaurant-frontend[**Frontend Repository**]
+* https://github.com/Alexapop/F5-team-project-GitSushi-restaurant-frontend[**Frontend Repository**]
 * **Backend (This Repo):** Spring Boot REST API serving endpoints under the `api/v1` prefix.
 * **Database Layer:** MySQL (Production environment running via Docker) / H2 (Local development in-memory database).
 
